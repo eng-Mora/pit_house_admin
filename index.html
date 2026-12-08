@@ -392,6 +392,36 @@
       border-color:var(--warning,#FFB300);background:rgba(255,179,0,.1);
       color:var(--warning,#FFB300);box-shadow:0 0 8px rgba(255,179,0,.2);
     }
+
+    /* ── تقارير مجمّعة / تحليل / تقفيلات ── */
+    .agg-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:1.1rem;margin-bottom:1.6rem}
+    .agg-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+    @media(max-width:900px){.agg-grid2{grid-template-columns:1fr}}
+    .agg-filter{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:1.1rem;margin-bottom:1.5rem}
+    .agg-filter .row{display:flex;gap:.85rem;flex-wrap:wrap;align-items:end}
+    .agg-bar-row{display:grid;grid-template-columns:minmax(90px,170px) 1fr auto;gap:.6rem;align-items:center;margin-bottom:.5rem;font-size:.8rem}
+    .agg-bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .agg-bar-track{background:var(--bg-secondary);border-radius:99px;height:10px;overflow:hidden}
+    .agg-bar-fill{height:100%;border-radius:99px}
+    .agg-bar-val{font-family:var(--font-mono);font-size:.75rem;text-align:left;white-space:nowrap}
+    .agg-bar-val small{display:block;color:var(--text-muted);font-size:.65rem}
+    .agg-chart{display:flex;gap:.35rem;align-items:flex-end;height:230px;overflow-x:auto;padding-bottom:.3rem}
+    .agg-col{flex:1;min-width:38px;display:flex;flex-direction:column;align-items:center;height:100%}
+    .agg-col-bars{flex:1;display:flex;gap:2px;align-items:flex-end;width:100%;justify-content:center}
+    .agg-b{width:42%;min-height:1px;border-radius:3px 3px 0 0}
+    .agg-b.rev{background:var(--accent)} .agg-b.prof{background:var(--success)}
+    .agg-col-val{font-size:.62rem;color:var(--text-muted);font-family:var(--font-mono);height:1rem;white-space:nowrap}
+    .agg-col-lab{font-size:.68rem;text-align:center;margin-top:.3rem;line-height:1.1}
+    .agg-col-lab small{display:block;color:var(--text-muted);font-size:.6rem}
+    .agg-legend{display:flex;gap:1rem;font-size:.75rem;margin-top:.6rem;color:var(--text-muted)}
+    .agg-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-left:.3rem}
+    .agg-delta{font-size:.72rem;color:var(--text-muted)} .agg-delta.good{color:var(--success)} .agg-delta.bad{color:var(--danger)}
+    .agg-chip{display:inline-block;background:var(--bg-secondary);border:1px solid var(--border);border-radius:99px;padding:.15rem .6rem;font-size:.72rem;margin-top:.4rem}
+    .agg-chip.bad{border-color:rgba(255,61,0,.5);color:var(--danger)}
+    .agg-note{background:rgba(255,179,0,.08);border:1px solid rgba(255,179,0,.35);border-radius:var(--radius-sm);padding:.6rem .9rem;font-size:.8rem;margin-bottom:1.2rem}
+    .agg-banner{border-radius:var(--radius-sm);padding:.7rem 1rem;font-size:.85rem;margin-bottom:.8rem;font-weight:700}
+    .agg-banner.closed{background:rgba(0,200,83,.1);border:1px solid rgba(0,200,83,.4)}
+    .agg-banner.warn{background:rgba(255,179,0,.08);border:1px solid rgba(255,179,0,.35)}
   </style>
 </head>
 <body>
@@ -433,6 +463,9 @@
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -503,6 +536,9 @@
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -576,6 +612,9 @@
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -650,6 +689,9 @@
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -957,6 +999,9 @@
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -1033,6 +1078,212 @@
   </div>
 </div>
 
+<div id="page-aggreports" class="page">
+  <div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-text" onclick="navigate('dashboard')">PIT <span>HOUSE</span><small>ADMIN</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <a id="snav-dashboard" onclick="navigate('dashboard')"><span class="nav-icon">🏠</span><span>الرئيسية</span></a>
+      <a id="snav-orders" onclick="navigate('orders')"><span class="nav-icon">📦</span><span>الطلبات</span></a>
+      <a id="snav-prep-orders" onclick="navigate('prep-orders')"><span class="nav-icon">📝</span><span>تجهيز طلبات</span></a>
+      <a id="snav-livecarts" onclick="navigate('livecarts')" style="position:relative"><span class="nav-icon">🛒</span><span>السلات الحية</span><span id="livecarts-badge-sb" style="display:none;background:var(--success);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
+      <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
+      <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
+      <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
+      <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
+      <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
+      <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
+      <a id="snav-promos" onclick="navigate('promos')"><span class="nav-icon">🎟️</span><span>أكواد الخصم</span></a>
+      <div class="sidebar-section-label">الإعدادات</div>
+      <a id="snav-slots" onclick="navigate('slots')"><span class="nav-icon">📅</span><span>مواعيد التركيب</span></a>
+      <a id="snav-reviews" onclick="navigate('reviews')"><span class="nav-icon">⭐</span><span>التقييمات</span></a>
+      <a id="snav-sound" onclick="navigate('sound')"><span class="nav-icon">🔊</span><span>الصوت</span></a>
+      <a id="snav-design" onclick="navigate('design')"><span class="nav-icon">🎨</span><span>الديزاين</span></a>
+      <a id="snav-ads" onclick="navigate('ads')"><span class="nav-icon">📢</span><span>الإعلانات</span></a>
+      <a id="snav-merchants" onclick="navigate('merchants')"><span class="nav-icon">🏪</span><span>التجار</span></a>
+      <a id="snav-store-customers" onclick="navigate('store-customers')" style="position:relative"><span class="nav-icon">🧾</span><span>عملاء المحل (آجل)</span><span id="overdue-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.62rem;padding:.1rem .4rem;font-family:var(--font-mono);margin-right:auto"></span></a>
+      <a id="snav-liquidity" onclick="navigate('liquidity')"><span class="nav-icon">💰</span><span>السيولة</span></a>
+      <a id="snav-accounts" onclick="navigate('accounts')"><span class="nav-icon">🏦</span><span>حسابات الدفع</span></a>
+      <a id="snav-treasury" onclick="navigate('treasury')"><span class="nav-icon">🧮</span><span>حركات الخزينة</span></a>
+      <a id="snav-ledger" onclick="navigate('ledger')"><span class="nav-icon">📒</span><span>كشف الحساب</span></a>
+      <a id="snav-inventory" onclick="navigate('inventory')"><span class="nav-icon">📦</span><span>الجرد</span></a>
+      <a id="snav-sup-returns" onclick="navigate('sup-returns')"><span class="nav-icon">↩️</span><span>مرتجعات التجار</span></a>
+      <a id="snav-shipping" onclick="navigate('shipping')"><span class="nav-icon">🚚</span><span>الشحن</span></a>
+      <a id="snav-gifts" onclick="navigate('gifts')"><span class="nav-icon">🎁</span><span>الهدايا</span></a>
+      <a id="snav-bestsellers" onclick="navigate('bestsellers')"><span class="nav-icon">🔥</span><span>الأكثر مبيعاً</span></a>
+      <a id="snav-lowstock" onclick="navigate('lowstock')"><span class="nav-icon">⏳</span><span>قربت تخلص</span></a>
+      <div class="sidebar-section-label admins-only-label" style="display:none">النظام</div>
+      <a id="snav-admins" onclick="navigate('admins')" style="display:none"><span class="nav-icon">👑</span><span>إدارة المديرين</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button id="notif-toggle-btn" class="btn btn-secondary btn-sm" onclick="togglePushNotif()" title="تفعيل الإشعارات">🔔</button><button class="btn btn-secondary btn-sm" onclick="doLogout()"><span>خروج</span></button>
+    </div>
+  </aside>
+  <div class="page-content">
+  <main class="page-container">
+    <div class="page-header">
+      <div class="page-header-title"><span class="label">التقارير</span><h1>📑 تقارير مجمّعة</h1></div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-secondary" onclick="aggExportCsv()">⬇️ تصدير Excel (CSV)</button><button class="btn btn-secondary" onclick="aggPrint()">🖨️ طباعة</button></div>
+    </div>
+    <div class="agg-filter"><div class="row">
+      <div class="form-group" style="margin:0"><label class="form-label">من تاريخ</label><input type="date" class="form-control" id="agg-from" style="min-width:150px"/></div>
+      <div class="form-group" style="margin:0"><label class="form-label">إلى تاريخ</label><input type="date" class="form-control" id="agg-to" style="min-width:150px"/></div>
+      <div class="form-group" style="margin:0"><label class="form-label">المصدر</label>
+        <select class="form-control" id="agg-source" style="min-width:170px" onchange="applyAggReport()">
+          <option value="all">الكل (فواتير + طلبات الموقع)</option><option value="invoices">فواتير البيع فقط</option><option value="orders">طلبات الموقع فقط</option></select></div>
+      <div class="form-group" style="margin:0"><label class="form-label">تجميع حسب</label>
+        <select class="form-control" id="agg-mode" style="min-width:210px" onchange="applyAggReport()">
+          <option value="product">صنف</option><option value="customer">عميل</option><option value="month">شهر</option>
+          <option value="product_month">صنف × شهر</option><option value="customer_month">عميل × شهر</option><option value="pcm">صنف × عميل × شهر</option></select></div>
+      <div class="form-group" style="margin:0"><label class="form-label">بحث</label><input class="form-control" id="agg-search" placeholder="اسم صنف / عميل..." oninput="renderAggReport()" style="min-width:170px"/></div>
+      <button class="btn btn-primary" onclick="applyAggReport()">🔍 عرض</button>
+      <div style="display:flex;gap:.4rem;margin-right:auto;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" onclick="_aggSetPreset('agg','today',applyAggReport)">اليوم</button><button class="btn btn-secondary btn-sm" onclick="_aggSetPreset('agg','month',applyAggReport)">هذا الشهر</button><button class="btn btn-secondary btn-sm" onclick="_aggSetPreset('agg','quarter',applyAggReport)">هذا الربع</button><button class="btn btn-secondary btn-sm" onclick="_aggSetPreset('agg','year',applyAggReport)">هذه السنة</button><button class="btn btn-secondary btn-sm" onclick="_aggSetPreset('agg','lastyear',applyAggReport)">السنة اللي فاتت</button><button class="btn btn-secondary btn-sm" onclick="_aggSetPreset('agg','all',applyAggReport)">الكل</button></div>
+    </div></div>
+    <div class="stats-grid" id="agg-stats" style="margin-bottom:1.6rem"></div>
+    <div id="agg-table"></div>
+  </main>
+  </div>
+  </div>
+</div>
+
+<div id="page-salesanalysis" class="page">
+  <div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-text" onclick="navigate('dashboard')">PIT <span>HOUSE</span><small>ADMIN</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <a id="snav-dashboard" onclick="navigate('dashboard')"><span class="nav-icon">🏠</span><span>الرئيسية</span></a>
+      <a id="snav-orders" onclick="navigate('orders')"><span class="nav-icon">📦</span><span>الطلبات</span></a>
+      <a id="snav-prep-orders" onclick="navigate('prep-orders')"><span class="nav-icon">📝</span><span>تجهيز طلبات</span></a>
+      <a id="snav-livecarts" onclick="navigate('livecarts')" style="position:relative"><span class="nav-icon">🛒</span><span>السلات الحية</span><span id="livecarts-badge-sb" style="display:none;background:var(--success);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
+      <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
+      <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
+      <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
+      <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
+      <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
+      <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
+      <a id="snav-promos" onclick="navigate('promos')"><span class="nav-icon">🎟️</span><span>أكواد الخصم</span></a>
+      <div class="sidebar-section-label">الإعدادات</div>
+      <a id="snav-slots" onclick="navigate('slots')"><span class="nav-icon">📅</span><span>مواعيد التركيب</span></a>
+      <a id="snav-reviews" onclick="navigate('reviews')"><span class="nav-icon">⭐</span><span>التقييمات</span></a>
+      <a id="snav-sound" onclick="navigate('sound')"><span class="nav-icon">🔊</span><span>الصوت</span></a>
+      <a id="snav-design" onclick="navigate('design')"><span class="nav-icon">🎨</span><span>الديزاين</span></a>
+      <a id="snav-ads" onclick="navigate('ads')"><span class="nav-icon">📢</span><span>الإعلانات</span></a>
+      <a id="snav-merchants" onclick="navigate('merchants')"><span class="nav-icon">🏪</span><span>التجار</span></a>
+      <a id="snav-store-customers" onclick="navigate('store-customers')" style="position:relative"><span class="nav-icon">🧾</span><span>عملاء المحل (آجل)</span><span id="overdue-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.62rem;padding:.1rem .4rem;font-family:var(--font-mono);margin-right:auto"></span></a>
+      <a id="snav-liquidity" onclick="navigate('liquidity')"><span class="nav-icon">💰</span><span>السيولة</span></a>
+      <a id="snav-accounts" onclick="navigate('accounts')"><span class="nav-icon">🏦</span><span>حسابات الدفع</span></a>
+      <a id="snav-treasury" onclick="navigate('treasury')"><span class="nav-icon">🧮</span><span>حركات الخزينة</span></a>
+      <a id="snav-ledger" onclick="navigate('ledger')"><span class="nav-icon">📒</span><span>كشف الحساب</span></a>
+      <a id="snav-inventory" onclick="navigate('inventory')"><span class="nav-icon">📦</span><span>الجرد</span></a>
+      <a id="snav-sup-returns" onclick="navigate('sup-returns')"><span class="nav-icon">↩️</span><span>مرتجعات التجار</span></a>
+      <a id="snav-shipping" onclick="navigate('shipping')"><span class="nav-icon">🚚</span><span>الشحن</span></a>
+      <a id="snav-gifts" onclick="navigate('gifts')"><span class="nav-icon">🎁</span><span>الهدايا</span></a>
+      <a id="snav-bestsellers" onclick="navigate('bestsellers')"><span class="nav-icon">🔥</span><span>الأكثر مبيعاً</span></a>
+      <a id="snav-lowstock" onclick="navigate('lowstock')"><span class="nav-icon">⏳</span><span>قربت تخلص</span></a>
+      <div class="sidebar-section-label admins-only-label" style="display:none">النظام</div>
+      <a id="snav-admins" onclick="navigate('admins')" style="display:none"><span class="nav-icon">👑</span><span>إدارة المديرين</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button id="notif-toggle-btn" class="btn btn-secondary btn-sm" onclick="togglePushNotif()" title="تفعيل الإشعارات">🔔</button><button class="btn btn-secondary btn-sm" onclick="doLogout()"><span>خروج</span></button>
+    </div>
+  </aside>
+  <div class="page-content">
+  <main class="page-container">
+    <div class="page-header">
+      <div class="page-header-title"><span class="label">التقارير</span><h1>📉 تحليل المبيعات</h1></div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap"></div>
+    </div>
+    <div class="agg-filter"><div class="row">
+      <div class="form-group" style="margin:0"><label class="form-label">من تاريخ</label><input type="date" class="form-control" id="ana-from" style="min-width:150px"/></div>
+      <div class="form-group" style="margin:0"><label class="form-label">إلى تاريخ</label><input type="date" class="form-control" id="ana-to" style="min-width:150px"/></div>
+      <div class="form-group" style="margin:0"><label class="form-label">المصدر</label>
+        <select class="form-control" id="ana-source" style="min-width:170px" onchange="applySalesAnalysis()">
+          <option value="all">الكل (فواتير + طلبات الموقع)</option><option value="invoices">فواتير البيع فقط</option><option value="orders">طلبات الموقع فقط</option></select></div>
+      
+      <button class="btn btn-primary" onclick="applySalesAnalysis()">🔍 عرض</button>
+      <div style="display:flex;gap:.4rem;margin-right:auto;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" onclick="_aggSetPreset('ana','today',applySalesAnalysis)">اليوم</button><button class="btn btn-secondary btn-sm" onclick="_aggSetPreset('ana','month',applySalesAnalysis)">هذا الشهر</button><button class="btn btn-secondary btn-sm" onclick="_aggSetPreset('ana','quarter',applySalesAnalysis)">هذا الربع</button><button class="btn btn-secondary btn-sm" onclick="_aggSetPreset('ana','year',applySalesAnalysis)">هذه السنة</button><button class="btn btn-secondary btn-sm" onclick="_aggSetPreset('ana','lastyear',applySalesAnalysis)">السنة اللي فاتت</button><button class="btn btn-secondary btn-sm" onclick="_aggSetPreset('ana','all',applySalesAnalysis)">الكل</button></div>
+    </div></div>
+    <div id="ana-body"></div>
+  </main>
+  </div>
+  </div>
+</div>
+
+<div id="page-yearclosing" class="page">
+  <div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-text" onclick="navigate('dashboard')">PIT <span>HOUSE</span><small>ADMIN</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <a id="snav-dashboard" onclick="navigate('dashboard')"><span class="nav-icon">🏠</span><span>الرئيسية</span></a>
+      <a id="snav-orders" onclick="navigate('orders')"><span class="nav-icon">📦</span><span>الطلبات</span></a>
+      <a id="snav-prep-orders" onclick="navigate('prep-orders')"><span class="nav-icon">📝</span><span>تجهيز طلبات</span></a>
+      <a id="snav-livecarts" onclick="navigate('livecarts')" style="position:relative"><span class="nav-icon">🛒</span><span>السلات الحية</span><span id="livecarts-badge-sb" style="display:none;background:var(--success);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
+      <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
+      <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
+      <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
+      <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
+      <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
+      <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
+      <a id="snav-promos" onclick="navigate('promos')"><span class="nav-icon">🎟️</span><span>أكواد الخصم</span></a>
+      <div class="sidebar-section-label">الإعدادات</div>
+      <a id="snav-slots" onclick="navigate('slots')"><span class="nav-icon">📅</span><span>مواعيد التركيب</span></a>
+      <a id="snav-reviews" onclick="navigate('reviews')"><span class="nav-icon">⭐</span><span>التقييمات</span></a>
+      <a id="snav-sound" onclick="navigate('sound')"><span class="nav-icon">🔊</span><span>الصوت</span></a>
+      <a id="snav-design" onclick="navigate('design')"><span class="nav-icon">🎨</span><span>الديزاين</span></a>
+      <a id="snav-ads" onclick="navigate('ads')"><span class="nav-icon">📢</span><span>الإعلانات</span></a>
+      <a id="snav-merchants" onclick="navigate('merchants')"><span class="nav-icon">🏪</span><span>التجار</span></a>
+      <a id="snav-store-customers" onclick="navigate('store-customers')" style="position:relative"><span class="nav-icon">🧾</span><span>عملاء المحل (آجل)</span><span id="overdue-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.62rem;padding:.1rem .4rem;font-family:var(--font-mono);margin-right:auto"></span></a>
+      <a id="snav-liquidity" onclick="navigate('liquidity')"><span class="nav-icon">💰</span><span>السيولة</span></a>
+      <a id="snav-accounts" onclick="navigate('accounts')"><span class="nav-icon">🏦</span><span>حسابات الدفع</span></a>
+      <a id="snav-treasury" onclick="navigate('treasury')"><span class="nav-icon">🧮</span><span>حركات الخزينة</span></a>
+      <a id="snav-ledger" onclick="navigate('ledger')"><span class="nav-icon">📒</span><span>كشف الحساب</span></a>
+      <a id="snav-inventory" onclick="navigate('inventory')"><span class="nav-icon">📦</span><span>الجرد</span></a>
+      <a id="snav-sup-returns" onclick="navigate('sup-returns')"><span class="nav-icon">↩️</span><span>مرتجعات التجار</span></a>
+      <a id="snav-shipping" onclick="navigate('shipping')"><span class="nav-icon">🚚</span><span>الشحن</span></a>
+      <a id="snav-gifts" onclick="navigate('gifts')"><span class="nav-icon">🎁</span><span>الهدايا</span></a>
+      <a id="snav-bestsellers" onclick="navigate('bestsellers')"><span class="nav-icon">🔥</span><span>الأكثر مبيعاً</span></a>
+      <a id="snav-lowstock" onclick="navigate('lowstock')"><span class="nav-icon">⏳</span><span>قربت تخلص</span></a>
+      <div class="sidebar-section-label admins-only-label" style="display:none">النظام</div>
+      <a id="snav-admins" onclick="navigate('admins')" style="display:none"><span class="nav-icon">👑</span><span>إدارة المديرين</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button id="notif-toggle-btn" class="btn btn-secondary btn-sm" onclick="togglePushNotif()" title="تفعيل الإشعارات">🔔</button><button class="btn btn-secondary btn-sm" onclick="doLogout()"><span>خروج</span></button>
+    </div>
+  </aside>
+  <div class="page-content">
+  <main class="page-container">
+    <div class="page-header">
+      <div class="page-header-title"><span class="label">الحسابات</span><h1>🔐 التقفيلات السنوية</h1></div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap"></div>
+    </div>
+    <div class="agg-filter"><div class="row">
+      <div class="form-group" style="margin:0"><label class="form-label">السنة</label><select class="form-control" id="yc-year" style="min-width:140px" onchange="ycPreview()"></select></div>
+      <button class="btn btn-secondary" onclick="loadYearClosingPage()">🔄 تحديث</button>
+      <div style="font-size:.78rem;color:var(--text-muted);margin-right:auto;max-width:520px">الإقفال بيحفظ لقطة نهائية لأرقام السنة (مبيعات، مشتريات، ربح، أرصدة الحسابات، قيمة الجرد) وبيقفل تعديل فواتير السنة دي. مبيمسحش ولا بيصفّر أي داتا.</div>
+    </div></div>
+    <div id="yc-body"></div>
+    <div class="section-header" style="margin-top:2rem"><span class="section-title">🗄️ السنين المقفلة</span></div>
+    <div id="yc-list"></div>
+  </main>
+  </div>
+  </div>
+</div>
+
 <!-- ══ PROFITS ══ -->
 <div id="page-profits" class="page">
   <div class="app-layout">
@@ -1049,6 +1300,9 @@
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -1145,6 +1399,9 @@
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -1207,6 +1464,9 @@
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -1292,6 +1552,9 @@
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -1384,6 +1647,9 @@
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -1451,6 +1717,9 @@
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -1585,6 +1854,9 @@
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -1697,6 +1969,9 @@
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -2206,6 +2481,9 @@ const PERMISSIONS_LIST = [
   {key:'holding',         label:'الطلبات المعلقة',        icon:'🔒'},
   {key:'invoices',        label:'الفواتير',                icon:'🧾'},
   {key:'salesreport',     label:'تقرير المبيعات',         icon:'📊'},
+  {key:'aggreports',      label:'تقارير مجمّعة',           icon:'📑'},
+  {key:'salesanalysis',   label:'تحليل المبيعات',          icon:'📉'},
+  {key:'yearclosing',     label:'التقفيلات السنوية',       icon:'🔐'},
   {key:'profits',         label:'الأرباح',                 icon:'📈'},
   {key:'products',        label:'المنتجات',                icon:'🛍️'},
   {key:'customers',       label:'العملاء',                 icon:'👥'},
@@ -2692,6 +2970,9 @@ function navigate(page){
   if(page==='holding')   loadHoldingPage();
   if(page==='invoices')  loadInvoicesPage();
   if(page==='salesreport') loadSalesReportPage();
+  if(page==='aggreports') loadAggReportsPage();
+  if(page==='salesanalysis') loadSalesAnalysisPage();
+  if(page==='yearclosing') loadYearClosingPage();
   if(page==='profits')   loadProfitsPage();
   if(page==='livecarts') loadLiveCartsPage();
   if(page==='products')  loadProductsPage();
@@ -2931,7 +3212,9 @@ function findVariantIndex(pData, item){
 }
 // يطبّق تغيير كمية (delta موجب/سالب) ويرجّع ملخص. بيحدّث التنويع ويعيد حساب الكلي من مجموع التنويعات.
 // لو المنتج له تنويعات ومعرفناش نحدد التنويع → مبيغيّرش حاجة ويرجّع skipped (بدل ما يبوّظ التزامن)
-function buildStockUpdate(updates, pid, pData, delta, item){
+function buildStockUpdate(updates, pid, pData, delta, item, opts){
+  opts = opts || {};
+  const _clamp = (n)=> opts.noClamp ? n : Math.max(0, n);
   const hasVars = Array.isArray(pData.variants) && pData.variants.length>0;
   if(hasVars){
     const vIdx = findVariantIndex(pData, item);
@@ -2940,7 +3223,12 @@ function buildStockUpdate(updates, pid, pData, delta, item){
     let newVariantQty = null;
     const vs = pData.variants.map(x=>({...x}));
     if(v.qty!=null && v.qty!==''){
-      newVariantQty = Math.max(0, Number(v.qty)+delta);
+      newVariantQty = _clamp(Number(v.qty)+delta);
+      vs[vIdx].qty = newVariantQty;
+      updates['products/'+pid+'/variants/'+vIdx+'/qty'] = newVariantQty;
+    } else if(opts.init && delta>0){
+      // تنويع كميته مش متسجلة (غير محدود) + فاتورة شراء → نبدأ العد من كمية الشراء
+      newVariantQty = delta;
       vs[vIdx].qty = newVariantQty;
       updates['products/'+pid+'/variants/'+vIdx+'/qty'] = newVariantQty;
     }
@@ -2952,8 +3240,8 @@ function buildStockUpdate(updates, pid, pData, delta, item){
     return {skipped:false, variantLabel:v.label||null, newVariantQty, newQty: total!=null?total:effectiveQty(pData)};
   }
   const cur = pData.qty!=null ? Number(pData.qty) : (pData.stock!=null ? Number(pData.stock) : null);
-  if(cur==null) return {skipped:false, variantLabel:null, newVariantQty:null, newQty:null}; // غير محدود
-  const nq = Math.max(0, cur+delta);
+  if(cur==null && !(opts.init && delta>0)) return {skipped:false, variantLabel:null, newVariantQty:null, newQty:null}; // غير محدود
+  const nq = _clamp((cur==null?0:cur)+delta);
   updates['products/'+pid+'/qty']   = nq;
   updates['products/'+pid+'/stock'] = nq;
   return {skipped:false, variantLabel:null, newVariantQty:null, newQty:nq};
@@ -6478,6 +6766,7 @@ function openInvoiceModal(type='purchase', prefillParty=null){
   _editingInvoiceId=null;
   _editingInvoiceOriginalItems=[];
   _editingInvoiceOriginalType=null;
+  _editingInvoiceStockApplied=true;
   _invPaymentMethod=null;
   document.getElementById('inv-type').value=type;
   document.getElementById('inv-ref').value='';
@@ -6771,6 +7060,36 @@ function _syncInvFinalInput(v){
 }
 
 
+
+// ── تحديث سعر التكلفة لآخر سعر شراء: في products_private (مكان التكلفة الحقيقي) + تكلفة التنويع لو متحدد ──
+async function updatePurchaseCosts(items){
+  const ps = await getProductsSnap();
+  const list = objToArr(ps.val());
+  const updates = {};
+  (items||[]).forEach(it=>{
+    const price = Number(it.price)||0;
+    if(price<=0) return;
+    const prod = findStockProduct(list, it);
+    if(!prod) return;
+    updates['products_private/'+prod.id+'/costPrice'] = price;
+    const vi = findVariantIndex(prod, it);
+    if(vi>=0) updates['products/'+prod.id+'/variants/'+vi+'/costPrice'] = price;
+  });
+  if(Object.keys(updates).length) await db.ref().update(updates);
+  _cachedProducts = [];
+}
+
+// فاتورة قديمة مفيهاش علامة: الشراء كان دايمًا بيزوّد، أما البيع فبنسأل
+let _editingInvoiceStockApplied = true;
+function invoiceStockApplied(inv){
+  if(inv.stockApplied!==undefined && inv.stockApplied!==null) return !!inv.stockApplied;
+  if(inv.type==='purchase') return true;
+  if(inv.type==='sale'){
+    return confirm('فاتورة بيع قديمة ('+(inv.ref||'')+' — '+(inv.date||'')+')\nهل كانت خصمت من الجرد وقت ما اتعملت؟\n\nOK = أيوه خصمت\nCancel = لأ ماخصمتش (مش هنلمس الجرد بالعكس)');
+  }
+  return false;
+}
+
 // ── تأثير الفاتورة على الجرد: شراء = زيادة، بيع = خصم (مع دعم اللون/التنويع) ──
 function invoiceInventoryEntries(type, items){
   const sign = type==='purchase' ? 1 : (type==='sale' ? -1 : 0);
@@ -6800,20 +7119,26 @@ async function applyInventoryEntries(entries){
   if(!_cachedProducts.length){ const ps=await getProductsSnap(); _cachedProducts=objToArr(ps.val()); }
   const summary = [];
   const skipped = [];
+  const unmatched = [];
+  const negatives = [];
   let changed = false;
   for(const e of list){
     const prod = findStockProduct(_cachedProducts, e);
-    if(!prod) continue;
+    if(!prod){ unmatched.push(e.name); continue; }
     const pSnap = await db.ref('products/'+prod.id).get();
-    if(!pSnap.exists()) continue;
+    if(!pSnap.exists()){ unmatched.push(e.name); continue; }
     const pData = pSnap.val();
     const updates = {};
-    const r = buildStockUpdate(updates, prod.id, pData, e.qty, e);
+    // فواتير: من غير قص عند الصفر (عشان الحذف/التعديل يرجّعوا نفس الرقم بالظبط) + الشراء يبدأ العد لو الكمية مكنتش متسجلة
+    const r = buildStockUpdate(updates, prod.id, pData, e.qty, e, {init:true, noClamp:true});
     if(r.skipped){ skipped.push(r.name); continue; }
     if(Object.keys(updates).length){ await db.ref().update(updates); changed = true; }
     summary.push({productId:prod.id, name:pData.name||prod.name, variantLabel:r.variantLabel, newQty:r.newQty, newVariantQty:r.newVariantQty});
+    if((r.newVariantQty!=null?r.newVariantQty:r.newQty)<0) negatives.push((pData.name||prod.name)+(r.variantLabel?' — '+r.variantLabel:''));
   }
   _cachedProducts = [];
+  if(unmatched.length) showToast('⚠️ المنتجات دي مش موجودة في المنتجات والجرد ماتحدّثش لها: '+[...new Set(unmatched)].join('، ')+' — ضيفها من صفحة المنتجات الأول','error');
+  if(negatives.length) showToast('⚠️ كمية بالسالب (اتباع أكتر من الجرد): '+[...new Set(negatives)].join('، ')+' — راجع الشراء','error');
   if(skipped.length) showToast('⚠️ الجرد ماتحدّثش لـ: '+[...new Set(skipped)].join('، ')+' — اختار التنويع في الفاتورة','error');
   return changed ? {changed:true, summary} : {changed:false, summary:[]};
 }
@@ -6856,6 +7181,7 @@ async function saveInvoice(){
   const ref=document.getElementById('inv-ref').value.trim()||genInvRef();
   const date=document.getElementById('inv-date').value||new Date().toISOString().slice(0,10);
   const notes=document.getElementById('inv-notes').value.trim();
+  if(await _ycIsClosedDate(date) || (_editingInvoiceId && await _ycIsClosedDate((_allInvoices.find(x=>x.id===_editingInvoiceId)||{}).date||''))){showToast('🔒 سنة '+String(date).slice(0,4)+' مقفلة — مينفعش تضيف/تعدّل فواتير فيها (افتحها من التقفيلات السنوية)','error');return;}
   if(!party){showToast('اكتب اسم التاجر / الجهة','error');return;}
   if(!_invItems.length){showToast('أضف منتج واحد على الأقل','error');return;}
   const subtotal=_invItems.reduce((s,i)=>s+i.qty*i.price,0);
@@ -6881,7 +7207,7 @@ async function saveInvoice(){
     if(isEditing){
       // Edit mode — update existing invoice
       const editId=_editingInvoiceId;
-      const inv={ref,type,party,date,notes,paymentMethod:_invPaymentMethod||null,dueDate,items:_invItems,subtotal,total,...discountData};
+      const inv={ref,type,party,date,notes,paymentMethod:_invPaymentMethod||null,dueDate,items:_invItems,subtotal,total,...discountData,stockApplied:(type==='sale'||type==='purchase')};
       await db.ref('invoices/'+editId).update(inv);
       // إعادة ضبط حركة الحساب المرتبطة بالفاتورة
       await removeAccountEntriesForInvoice(editId);
@@ -6895,7 +7221,7 @@ async function saveInvoice(){
       const oldType = _editingInvoiceOriginalType || type;
       const oldItems = _editingInvoiceOriginalItems || [];
       if(!_cachedProducts.length){ const ps=await getProductsSnap(); _cachedProducts=objToArr(ps.val()); }
-      const oldEntries = invoiceInventoryEntries(oldType, oldItems);
+      const oldEntries = _editingInvoiceStockApplied ? invoiceInventoryEntries(oldType, oldItems) : [];
       const newEntries = invoiceInventoryEntries(type, _invItems);
       const netMap = new Map();
       oldEntries.forEach(e=>{
@@ -6909,14 +7235,7 @@ async function saveInvoice(){
       });
       const invResult = await applyInventoryEntries([...netMap.values()]);
       // تحديث سعر التكلفة لأحدث سعر في الفاتورة (لو لسه شراء)
-      if(type==='purchase'){
-        const costUpdates = {};
-        _invItems.forEach(it=>{
-          const prod=_cachedProducts.find(p=>p.sku===it.sku||p.name===it.name);
-          if(prod && it.price>0) costUpdates['products/'+prod.id+'/costPrice']=it.price;
-        });
-        if(Object.keys(costUpdates).length) await db.ref().update(costUpdates);
-      }
+      if(type==='purchase') await updatePurchaseCosts(_invItems);
       showToast(`✅ تم تعديل الفاتورة ${ref} وتحديث الجرد حسب الفرق`,'success');
       _editingInvoiceId=null;
       _editingInvoiceOriginalItems=[];
@@ -6926,7 +7245,7 @@ async function saveInvoice(){
       if(invResult.changed) showStockSummaryModal(invResult.summary, type);
     } else {
       // New invoice
-      const inv={ref,type,party,date,notes,paymentMethod:_invPaymentMethod||null,dueDate,items:_invItems,subtotal,total,...discountData,createdAt:Date.now()};
+      const inv={ref,type,party,date,notes,paymentMethod:_invPaymentMethod||null,dueDate,items:_invItems,subtotal,total,...discountData,stockApplied:(type==='sale'||type==='purchase'),createdAt:Date.now()};
       const invRef=await db.ref('invoices').push(inv);
       const accKey=mapInvoicePaymentToAccount(_invPaymentMethod);
       if(accKey && total>0){
@@ -6938,15 +7257,7 @@ async function saveInvoice(){
       const invResult = await applyInventoryEntries(entries);
       const changed = invResult.changed;
       // تحديث سعر التكلفة لأحدث سعر في الفاتورة (لو شراء)
-      if(type==='purchase'){
-        if(!_cachedProducts.length){ const ps=await getProductsSnap(); _cachedProducts=objToArr(ps.val()); }
-        const costUpdates = {};
-        _invItems.forEach(item=>{
-          const prod = _cachedProducts.find(p=>p.name===item.name||(item.sku&&p.sku===item.sku));
-          if(prod && item.price>0) costUpdates['products/'+prod.id+'/costPrice'] = item.price;
-        });
-        if(Object.keys(costUpdates).length) await db.ref().update(costUpdates);
-      }
+      if(type==='purchase') await updatePurchaseCosts(_invItems);
       if(changed){
         showToast(`✅ تم حفظ الفاتورة ${ref} و${type==='purchase'?'تحديث':'خصم'} الجرد تلقائياً`,'success');
       } else {
@@ -7168,6 +7479,7 @@ function printSalesReport(){
 //  الأرباح — تفاصيل الربح لكل عملية بيع
 // ══════════════════════════════════════════
 let _profitsRows = [];
+let _profitOverrides = {};
 let _profitsRowsFiltered = [];
 
 // بيبني خريطة: اسم المنتج -> كل عمليات الشراء (تاريخ، مورد، سعر) مرتبة بالتاريخ
@@ -7211,6 +7523,7 @@ async function loadProfitsPage(){
       _cachedProducts=objToArr(ps.val());
     }
     _allOrders=_globalOrders;
+    try{ const os=await db.ref('profitOverrides').get(); _profitOverrides=os.val()||{}; }catch(e){ _profitOverrides=_profitOverrides||{}; console.warn('profitOverrides read',e); }
     const fromEl=document.getElementById('profits-from');
     const toEl=document.getElementById('profits-to');
     if(!fromEl.value || !toEl.value){
@@ -7263,23 +7576,31 @@ function applyProfitsFilter(){
 
   invRows.forEach(inv=>{
     const ts = inv.date ? new Date(inv.date+'T12:00:00').getTime() : (inv.createdAt||0);
-    (inv.items||[]).forEach(it=>{
+    (inv.items||[]).forEach((it,idx)=>{
       const qty=Number(it.qty)||1;
-      const sellPrice=Number(it.price)||0;
-      const {cost,supplier,exact}=_getCostAndSupplier(purchaseMap, it.name, ts);
+      const key='inv_'+inv.id+'_'+idx;
+      const o=_profitOverrides[key]||null;
+      let sellPrice=Number(it.price)||0;
+      let {cost,supplier,exact}=_getCostAndSupplier(purchaseMap, it.name, ts);
+      if(o && o.sell!=null) sellPrice=Number(o.sell);
+      if(o && o.cost!=null){ cost=Number(o.cost); exact=true; }
       const profit = cost!=null ? (sellPrice-cost)*qty : null;
-      rows.push({date:ts, source:'فاتورة بيع', product:it.name||'—', qty, sellPrice, cost, profit, soldTo:inv.party||'—', boughtFrom:supplier, exact});
+      rows.push({key, date:ts, source:'فاتورة بيع', product:it.name||'—', qty, sellPrice, cost, profit, soldTo:inv.party||'—', boughtFrom:supplier, exact, edited:!!o});
     });
   });
 
   orderRows.forEach(o=>{
     const ts=o.createdAt||0;
-    (o.items||[]).forEach(it=>{
+    (o.items||[]).forEach((it,idx)=>{
       const qty=Number(it.qty)||1;
-      const sellPrice=Number(it.price)||0;
-      const {cost,supplier,exact}=_getCostAndSupplier(purchaseMap, it.name, ts);
+      const key='ord_'+o.id+'_'+idx;
+      const ov=_profitOverrides[key]||null;
+      let sellPrice=Number(it.price)||0;
+      let {cost,supplier,exact}=_getCostAndSupplier(purchaseMap, it.name, ts);
+      if(ov && ov.sell!=null) sellPrice=Number(ov.sell);
+      if(ov && ov.cost!=null){ cost=Number(ov.cost); exact=true; }
       const profit = cost!=null ? (sellPrice-cost)*qty : null;
-      rows.push({date:ts, source:'طلب موقع', product:it.name||'—', qty, sellPrice, cost, profit, soldTo:o.customerName||'—', boughtFrom:supplier, exact});
+      rows.push({key, date:ts, source:'طلب موقع', product:it.name||'—', qty, sellPrice, cost, profit, soldTo:o.customerName||'—', boughtFrom:supplier, exact, edited:!!ov});
     });
   });
 
@@ -7316,7 +7637,7 @@ function _renderProfitsList(rows){
     return;
   }
   list.innerHTML=`<div class="table-wrapper"><table class="data-table"><thead><tr>
-    <th>التاريخ</th><th>المصدر</th><th>المنتج</th><th>الكمية</th><th>اتباعت لمين</th><th>شاريها من مين</th><th>اشتريت بكام</th><th>اتباعت بكام</th><th>الربح</th>
+    <th>التاريخ</th><th>المصدر</th><th>المنتج</th><th>الكمية</th><th>اتباعت لمين</th><th>شاريها من مين</th><th>اشتريت بكام</th><th>اتباعت بكام</th><th>الربح</th><th></th>
   </tr></thead><tbody>${rows.map(r=>{
     const costCell = r.cost!=null ? `${formatPrice(r.cost)}${r.exact?'':' <span title="تقريبي — من بيانات المنتج، مفيش فاتورة شراء مطابقة" style="color:var(--text-muted)">~</span>'}` : '<span style="color:var(--text-muted)">—</span>';
     const profitCell = r.profit!=null ? `<span style="color:${r.profit>=0?'var(--success)':'var(--danger)'};font-weight:700">${formatPrice(r.profit)}</span>` : '<span style="color:var(--text-muted)">—</span>';
@@ -7328,10 +7649,98 @@ function _renderProfitsList(rows){
       <td>${esc(r.soldTo)}</td>
       <td>${esc(r.boughtFrom)}</td>
       <td class="td-mono">${costCell}</td>
-      <td class="td-price">${formatPrice(r.sellPrice)}</td>
+      <td class="td-price">${formatPrice(r.sellPrice)}${r.edited?' <span title="معدّل يدويًا" style="font-size:.7rem">✏️</span>':''}</td>
       <td>${profitCell}</td>
+      <td style="white-space:nowrap"><button class="btn btn-secondary btn-sm" style="padding:.2rem .5rem;font-size:.72rem" onclick="openProfitEdit('${esc(r.key)}')">✏️ تعديل</button></td>
     </tr>`;
   }).join('')}</tbody></table></div>`;
+}
+
+
+// ══ تعديل سعر الشراء/البيع لسطر في الأرباح (للتصحيح بس — مبيغيّرش الفاتورة ولا الخزينة ولا الجرد) ══
+function openProfitEdit(key){
+  const r=(_profitsRows||[]).find(x=>x.key===key);
+  if(!r) return;
+  let m=document.getElementById('profit-edit-modal');
+  if(!m){
+    m=document.createElement('div');
+    m.id='profit-edit-modal';
+    m.className='modal-backdrop';
+    m.style.display='none';
+    m.onclick=function(e){ if(e.target===m) closeProfitEdit(); };
+    m.innerHTML=`<div class="modal-box" style="max-width:420px">
+      <h2 style="font-size:1.1rem">✏️ تعديل حسبة الربح</h2>
+      <div id="pe-title" style="font-weight:700;margin:.6rem 0 .2rem"></div>
+      <div id="pe-sub" style="font-size:.75rem;color:var(--text-muted);margin-bottom:1rem"></div>
+      <div class="form-group"><label>اشتريت بكام (للقطعة)</label><input type="number" step="any" min="0" class="form-control" id="pe-cost" oninput="peRecalc()"/></div>
+      <div class="form-group"><label>اتباعت بكام (للقطعة)</label><input type="number" step="any" min="0" class="form-control" id="pe-sell" oninput="peRecalc()"/></div>
+      <label style="display:flex;gap:.5rem;align-items:center;font-size:.8rem;margin:.6rem 0"><input type="checkbox" id="pe-all"/> <span>طبّق سعر الشراء ده على كل مبيعات المنتج ده في الفترة المعروضة</span></label>
+      <div id="pe-result" style="font-weight:700;margin:.6rem 0 1rem"></div>
+      <div style="display:flex;gap:.5rem;justify-content:space-between;flex-wrap:wrap">
+        <button class="btn btn-danger btn-sm" id="pe-reset" onclick="resetProfitEdit()">↺ رجّع الأصلي</button>
+        <div style="display:flex;gap:.5rem"><button class="btn btn-secondary" onclick="closeProfitEdit()">إلغاء</button><button class="btn btn-primary" id="pe-save" onclick="saveProfitEdit()">💾 حفظ</button></div>
+      </div>
+    </div>`;
+    document.body.appendChild(m);
+  }
+  m.dataset.key=key;
+  document.getElementById('pe-title').textContent=r.product;
+  document.getElementById('pe-sub').textContent=r.source+' — '+r.soldTo+' — كمية: '+r.qty;
+  document.getElementById('pe-cost').value=r.cost!=null?r.cost:'';
+  document.getElementById('pe-sell').value=r.sellPrice;
+  document.getElementById('pe-all').checked=false;
+  document.getElementById('pe-reset').style.display=_profitOverrides[key]?'':'none';
+  peRecalc();
+  m.style.display='flex';
+}
+function closeProfitEdit(){ const m=document.getElementById('profit-edit-modal'); if(m) m.style.display='none'; }
+function peRecalc(){
+  const m=document.getElementById('profit-edit-modal'); if(!m) return;
+  const r=(_profitsRows||[]).find(x=>x.key===m.dataset.key); if(!r) return;
+  const c=parseFloat(document.getElementById('pe-cost').value);
+  const sp=parseFloat(document.getElementById('pe-sell').value);
+  const el=document.getElementById('pe-result');
+  if(isNaN(c)||isNaN(sp)){ el.textContent=''; return; }
+  const pr=(sp-c)*r.qty;
+  el.style.color=pr>=0?'var(--success)':'var(--danger)';
+  el.textContent='الربح: '+formatPrice(pr)+' ج.م';
+}
+async function saveProfitEdit(){
+  const m=document.getElementById('profit-edit-modal'); const key=m.dataset.key;
+  const r=(_profitsRows||[]).find(x=>x.key===key); if(!r) return;
+  const costRaw=document.getElementById('pe-cost').value.trim();
+  const sellRaw=document.getElementById('pe-sell').value.trim();
+  const cost = costRaw===''?null:Number(costRaw);
+  const sell = sellRaw===''?null:Number(sellRaw);
+  if((cost!=null&&(isNaN(cost)||cost<0))||(sell!=null&&(isNaN(sell)||sell<0))){ showToast('اكتب أرقام صحيحة','error'); return; }
+  const applyAll=document.getElementById('pe-all').checked;
+  const btn=document.getElementById('pe-save'); btn.disabled=true;
+  try{
+    const updates={};
+    updates['profitOverrides/'+key]={cost, sell, updatedAt:Date.now()};
+    if(applyAll && cost!=null){
+      (_profitsRows||[]).filter(x=>x.product===r.product && x.key!==key).forEach(x=>{
+        const old=_profitOverrides[x.key]||{};
+        updates['profitOverrides/'+x.key]={cost, sell: old.sell!=null?old.sell:null, updatedAt:Date.now()};
+      });
+    }
+    await db.ref().update(updates);
+    Object.keys(updates).forEach(k=>{ _profitOverrides[k.replace('profitOverrides/','')]=updates[k]; });
+    closeProfitEdit();
+    applyProfitsFilter();
+    showToast('✅ اتعدّلت حسبة الربح','success');
+  }catch(err){
+    showToast('خطأ: '+err.message+' — لو Permission denied ضيف قاعدة profitOverrides للأدمن في Firebase Rules','error');
+  }finally{ btn.disabled=false; }
+}
+async function resetProfitEdit(){
+  const m=document.getElementById('profit-edit-modal'); const key=m.dataset.key;
+  try{
+    await db.ref('profitOverrides/'+key).remove();
+    delete _profitOverrides[key];
+    closeProfitEdit(); applyProfitsFilter();
+    showToast('رجعت للأصلي','info');
+  }catch(err){ showToast('خطأ: '+err.message,'error'); }
 }
 
 function filterProfitsSearch(){
@@ -7643,10 +8052,11 @@ async function deleteInvoice(id){
   if(!confirm('حذف هذه الفاتورة؟ هيترجع تأثيرها على الجرد (لو بيع هيرجع الكمية، لو شراء هتتخصم)'))return;
   try{
     const inv = _allInvoices.find(i=>i.id===id);
+    if(inv && await _ycIsClosedDate(inv.date||inv.createdAt||'')){showToast('🔒 سنة الفاتورة دي مقفلة — مينفعش تتحذف (افتحها من التقفيلات السنوية)','error');return;}
     await removeAccountEntriesForInvoice(id);
     await db.ref('invoices/'+id).remove();
     // عكس تأثير الفاتورة على الجرد
-    if(inv){
+    if(inv && invoiceStockApplied(inv)){
       const reverseEntries = invoiceInventoryEntries(inv.type, inv.items||[]).map(e=>({...e, qty:-e.qty}));
       await applyInventoryEntries(mergeInventoryEntries(reverseEntries));
     }
@@ -7666,6 +8076,7 @@ async function editInvoice(id){
   }
   _editingInvoiceId=id;
   _editingInvoiceOriginalType=inv.type||'purchase';
+  _editingInvoiceStockApplied=invoiceStockApplied(inv);
   _editingInvoiceOriginalItems=(inv.items||[]).map(i=>({name:i.name||'',sku:i.sku||'',productId:i.productId||null,variantId:i.variantId||null,qty:Number(i.qty)||0,price:Number(i.price)||0}));
   _invItems=(inv.items||[]).map(i=>({...i, id: i.id||Date.now()+'_'+Math.random().toString(36).slice(2,6)}));
   document.getElementById('inv-type').value=inv.type||'purchase';
@@ -9237,6 +9648,506 @@ function printInvoice(inv){
     });
   });
 }
+
+// ══════════════════════════════════════════════════════════════════
+//  📑 تقارير مجمّعة (صنف / عميل / شهر)  +  📉 تحليل المبيعات  +  🔐 التقفيلات السنوية
+//  كلهم بيقرأوا من نفس داتا الأدمن (invoices + orders + profitOverrides + paymentAccounts)
+//  ومفيش أي تعديل على الداتا الموجودة — الإقفال بيحفظ لقطة في yearClosings/{السنة}
+// ══════════════════════════════════════════════════════════════════
+const AGG_MONTHS_AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const AGG_DAYS_AR=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+function _aggYmd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function _aggMonthKey(ts){const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+function _aggMonthLabel(k){const p=String(k).split('-');return (AGG_MONTHS_AR[(+p[1])-1]||p[1])+' '+p[0];}
+function _aggPct(n){return (n==null||!isFinite(n))?'—':n.toFixed(1)+'%';}
+function _aggMoney(n){return (n==null||!isFinite(n))?'—':formatPrice(Math.round(n*100)/100);}
+function _aggShort(n){n=Number(n)||0;const a=Math.abs(n);if(a>=1e6)return (n/1e6).toFixed(1)+' م';if(a>=1e3)return (n/1e3).toFixed(1)+' ألف';return String(Math.round(n));}
+function _aggR2(n){return n==null||!isFinite(n)?null:Math.round(n*100)/100;}
+
+function _aggSetPreset(pfx,kind,fn){
+  const now=new Date();
+  let from=new Date(now.getFullYear(),now.getMonth(),now.getDate()), to=new Date(from);
+  if(kind==='month') from=new Date(now.getFullYear(),now.getMonth(),1);
+  else if(kind==='quarter') from=new Date(now.getFullYear(),Math.floor(now.getMonth()/3)*3,1);
+  else if(kind==='year') from=new Date(now.getFullYear(),0,1);
+  else if(kind==='lastyear'){from=new Date(now.getFullYear()-1,0,1);to=new Date(now.getFullYear()-1,11,31);}
+  else if(kind==='all') from=new Date(2000,0,1);
+  document.getElementById(pfx+'-from').value=_aggYmd(from);
+  document.getElementById(pfx+'-to').value=_aggYmd(to);
+  fn();
+}
+function _aggRange(pfx){
+  const f=document.getElementById(pfx+'-from').value, t=document.getElementById(pfx+'-to').value;
+  if(!f||!t){showToast('اختار الفترة (من - إلى) الأول','error');return null;}
+  return {from:new Date(f+'T00:00:00').getTime(), to:new Date(t+'T23:59:59').getTime(), fromStr:f, toStr:t};
+}
+
+async function _aggEnsureData(force){
+  if(force || !_allInvoices.length){ const s=await db.ref('invoices').get(); _allInvoices=objToArr(s.val()); }
+  if(!_cachedProducts.length){ const ps=await getProductsSnap(); _cachedProducts=objToArr(ps.val()); }
+  try{ const os=await db.ref('profitOverrides').get(); _profitOverrides=os.val()||{}; }catch(e){ _profitOverrides=_profitOverrides||{}; }
+  _allOrders=_globalOrders;
+}
+
+// بيطلّع بنود البيع (سطر لكل صنف) من فواتير البيع + طلبات الموقع (بدون المرتجع)، بنفس منطق صفحة الأرباح
+function _aggCollect(fromTs,toTs,source){
+  const pm=_buildPurchaseMap(), lines=[];
+  const add=(kind,id,ts,party,it,idx,factor)=>{
+    const qty=Number(it.qty)||1;
+    const ov=_profitOverrides[(kind==='invoice'?'inv_':'ord_')+id+'_'+idx]||null;
+    let sell=Number(it.price)||0;
+    let cost=_getCostAndSupplier(pm,it.name,ts).cost;
+    if(ov&&ov.sell!=null) sell=Number(ov.sell);
+    if(ov&&ov.cost!=null) cost=Number(ov.cost);
+    lines.push({kind,docId:kind+'_'+id,ts,party:(String(party||'').trim()||'بدون اسم'),product:it.name||'—',qty,rev:sell*qty*factor,cost:(cost!=null&&isFinite(cost))?cost*qty:null});
+  };
+  if(source!=='orders'){
+    (_allInvoices||[]).filter(i=>i.type==='sale').forEach(inv=>{
+      const ts=inv.date?new Date(inv.date+'T12:00:00').getTime():(inv.createdAt||0);
+      if(ts<fromTs||ts>toTs) return;
+      const sub=Number(inv.subtotal)||0, tot=Number(inv.total);
+      const factor=(sub>0&&isFinite(tot))?tot/sub:1;   // توزيع خصم الفاتورة على البنود
+      (inv.items||[]).forEach((it,idx)=>add('invoice',inv.id,ts,inv.party,it,idx,factor));
+    });
+  }
+  if(source!=='invoices'){
+    (_globalOrders||[]).forEach(o=>{
+      const ts=o.createdAt||0;
+      if(ts<fromTs||ts>toTs||o.status==='returned') return;
+      (o.items||[]).forEach((it,idx)=>add('order',o.id,ts,o.customerName,it,idx,1));
+    });
+  }
+  return lines;
+}
+
+function _aggAcc(){return {rev:0,qty:0,cost:0,kRev:0,docs:new Set(),unk:0};}
+function _aggAdd(a,l){a.rev+=l.rev;a.qty+=l.qty;a.docs.add(l.docId);if(l.cost!=null){a.cost+=l.cost;a.kRev+=l.rev;}else a.unk++;}
+function _aggFin(a){
+  const profit=a.kRev>0?a.kRev-a.cost:null;
+  return {rev:a.rev,qty:a.qty,cost:a.cost,kRev:a.kRev,docs:a.docs.size,unk:a.unk,profit,margin:a.kRev>0?profit/a.kRev*100:null,avg:a.docs.size?a.rev/a.docs.size:0};
+}
+function _aggTotals(lines){const a=_aggAcc();lines.forEach(l=>_aggAdd(a,l));return _aggFin(a);}
+function _aggGroupBy(lines,keyFn){
+  const m=new Map();
+  lines.forEach(l=>{const k=keyFn(l);let a=m.get(k);if(!a){a=_aggAcc();m.set(k,a);}_aggAdd(a,l);});
+  return m;
+}
+
+function _aggCsv(headers,rows,filename){
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const csv='﻿'+[headers,...rows].map(r=>r.map(q).join(',')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download=filename;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function _aggPrintHtml(title,sub,headers,rows){
+  const w=window.open('','_blank');
+  if(!w){showToast('المتصفح منع نافذة الطباعة — اسمح بالـ popups','error');return;}
+  w.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>${esc(title)}</title>
+  <style>body{font-family:Arial,sans-serif;padding:1.5rem;color:#111}table{width:100%;border-collapse:collapse;margin-top:1rem}
+  th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:right;font-size:.8rem}th{background:#f2f2f2}h1{font-size:1.3rem;margin-bottom:.3rem}tr:last-child td{font-weight:700;background:#fafafa}</style></head><body>
+  <h1>${esc(title)} — PIT HOUSE</h1><p>${esc(sub)}</p>
+  <table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(String(c==null?'':c))}</td>`).join('')}</tr>`).join('')}
+  </tbody></table></body></html>`);
+  w.document.close();setTimeout(()=>w.print(),400);
+}
+
+// ══════════════════════════════════════════
+//  📑 تقارير مجمّعة
+// ══════════════════════════════════════════
+const AGG_MODES={
+  product:        {h:['الصنف'],                    mi:-1, k:l=>[l.product]},
+  customer:       {h:['العميل'],                   mi:-1, k:l=>[l.party]},
+  month:          {h:['الشهر'],                    mi:0,  k:l=>[_aggMonthKey(l.ts)]},
+  product_month:  {h:['الصنف','الشهر'],            mi:1,  k:l=>[l.product,_aggMonthKey(l.ts)]},
+  customer_month: {h:['العميل','الشهر'],           mi:1,  k:l=>[l.party,_aggMonthKey(l.ts)]},
+  pcm:            {h:['الصنف','العميل','الشهر'],   mi:2,  k:l=>[l.product,l.party,_aggMonthKey(l.ts)]}
+};
+let _aggState={mode:'product',rows:[],totals:null,sort:{k:'rev',d:-1},range:null,shown:[]};
+
+async function loadAggReportsPage(){
+  showSpinner('جاري تجهيز التقارير المجمّعة...');
+  try{
+    await _aggEnsureData();
+    if(!document.getElementById('agg-from').value||!document.getElementById('agg-to').value) _aggSetPreset('agg','year',applyAggReport);
+    else applyAggReport();
+  }catch(err){console.error(err);showToast('خطأ في تحميل التقرير','error');}
+  finally{hideSpinner();}
+}
+
+function applyAggReport(){
+  const r=_aggRange('agg'); if(!r) return;
+  const src=document.getElementById('agg-source').value;
+  const mode=document.getElementById('agg-mode').value;
+  const def=AGG_MODES[mode];
+  const lines=_aggCollect(r.from,r.to,src);
+  const m=_aggGroupBy(lines,l=>JSON.stringify(def.k(l)));
+  const rows=[...m.entries()].map(([k,a])=>{const f=_aggFin(a);return {parts:JSON.parse(k),...f};});
+  _aggState.mode=mode;_aggState.rows=rows;_aggState.totals=_aggTotals(lines);_aggState.range=r;
+  _aggState.sort=(def.mi===0)?{k:'l0',d:1}:{k:'rev',d:-1};
+  renderAggReport();
+}
+function aggSortBy(k){
+  const s=_aggState.sort;
+  if(s.k===k) s.d=-s.d; else _aggState.sort={k,d:(k[0]==='l'?1:-1)};
+  renderAggReport();
+}
+function _aggPartLabel(def,i,v){return i===def.mi?_aggMonthLabel(v):v;}
+
+function renderAggReport(){
+  const st=_aggState, def=AGG_MODES[st.mode], t=st.totals;
+  const q=(document.getElementById('agg-search').value||'').trim().toLowerCase();
+  let rows=st.rows.filter(r=>!q||r.parts.some((p,i)=>_aggPartLabel(def,i,p).toLowerCase().includes(q)));
+  const {k,d}=st.sort;
+  rows.sort((a,b)=>{
+    if(k[0]==='l'){const i=+k.slice(1);return d*String(a.parts[i]).localeCompare(String(b.parts[i]),'ar');}
+    const va=a[k]==null?-Infinity:a[k], vb=b[k]==null?-Infinity:b[k];
+    return d*(va-vb);
+  });
+  st.shown=rows;
+  const tot=_aggFin(rows.reduce((a,r)=>{a.rev+=r.rev;a.qty+=r.qty;a.cost+=r.cost;a.kRev+=r.kRev;a.unk+=r.unk;return a;},{rev:0,qty:0,cost:0,kRev:0,unk:0,docs:new Set()}));
+  tot.docs=t?t.docs:0; // عدد الفواتير الفريد على مستوى الفترة كلها
+  document.getElementById('agg-stats').innerHTML=`
+    <div class="stat-card"><div class="stat-icon">🗂️</div><div class="stat-value">${rows.length}</div><div class="stat-label">عدد المجموعات المعروضة</div></div>
+    <div class="stat-card"><div class="stat-icon">🧾</div><div class="stat-value">${t?t.docs:0}</div><div class="stat-label">عدد الفواتير / الطلبات</div></div>
+    <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-value">${tot.qty}</div><div class="stat-label">الكمية المباعة</div></div>
+    <div class="stat-card"><div class="stat-icon">💵</div><div class="stat-value" style="color:var(--accent-gold)">${_aggMoney(tot.rev)}</div><div class="stat-label">إجمالي المبيعات</div></div>
+    <div class="stat-card" style="border-color:rgba(0,200,83,.4)"><div class="stat-icon">📈</div><div class="stat-value" style="color:var(--success)">${_aggMoney(tot.profit)}</div><div class="stat-label">الربح</div></div>
+    <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-value">${_aggPct(tot.margin)}</div><div class="stat-label">هامش الربح</div></div>`;
+  const arrow=key=>st.sort.k===key?(st.sort.d>0?' ▲':' ▼'):'';
+  const th=(key,label,num)=>`<th style="cursor:pointer;white-space:nowrap${num?';text-align:center':''}" onclick="aggSortBy('${key}')">${label}${arrow(key)}</th>`;
+  const el=document.getElementById('agg-table');
+  if(!rows.length){el.innerHTML=`<div class="empty-state"><div class="empty-icon">📋</div><h3>لا توجد بيانات في الفترة / البحث ده</h3></div>`;return;}
+  const unkNote=tot.unk?`<div style="font-size:.74rem;color:var(--text-muted);margin-top:.6rem">⚠️ فيه ${tot.unk} بند تكلفته مش معروفة (مفيش فاتورة شراء ولا سعر شراء للصنف) — مش داخلين في الربح والهامش.</div>`:'';
+  el.innerHTML=`<div class="table-wrapper"><table class="data-table"><thead><tr>
+    <th>#</th>${def.h.map((h,i)=>th('l'+i,h)).join('')}${th('docs','عدد الفواتير',1)}${th('qty','الكمية',1)}${th('rev','المبيعات',1)}${th('cost','التكلفة',1)}${th('profit','الربح',1)}${th('margin','الهامش',1)}
+  </tr></thead><tbody>${rows.map((r,i)=>`<tr>
+    <td class="td-mono">${i+1}</td>${r.parts.map((p,j)=>`<td class="td-name">${esc(_aggPartLabel(def,j,p))}</td>`).join('')}
+    <td class="td-mono" style="text-align:center">${r.docs}</td><td class="td-mono" style="text-align:center">${r.qty}</td>
+    <td class="td-price" style="text-align:center">${_aggMoney(r.rev)}</td>
+    <td class="td-mono" style="text-align:center">${r.kRev>0||r.cost>0?_aggMoney(r.cost):'—'}</td>
+    <td class="td-price" style="text-align:center;color:${r.profit==null?'inherit':(r.profit<0?'var(--danger)':'var(--success)')}">${_aggMoney(r.profit)}</td>
+    <td class="td-mono" style="text-align:center">${_aggPct(r.margin)}</td></tr>`).join('')}
+    <tr style="font-weight:800;background:var(--bg-secondary)"><td></td><td colspan="${def.h.length}">الإجمالي</td>
+    <td style="text-align:center">${t?t.docs:0}</td><td style="text-align:center">${tot.qty}</td><td style="text-align:center">${_aggMoney(tot.rev)}</td>
+    <td style="text-align:center">${_aggMoney(tot.cost)}</td><td style="text-align:center">${_aggMoney(tot.profit)}</td><td style="text-align:center">${_aggPct(tot.margin)}</td></tr>
+  </tbody></table></div>${unkNote}
+  <div style="font-size:.72rem;color:var(--text-muted);margin-top:.4rem">الأرقام على مستوى بنود الأصناف (بدون الشحن/التركيب)، وخصم الفاتورة موزّع على بنودها، والمرتجع مستبعد.</div>`;
+}
+function _aggTableData(){
+  const def=AGG_MODES[_aggState.mode];
+  const headers=[...def.h,'عدد الفواتير','الكمية','المبيعات','التكلفة','الربح','الهامش %'];
+  const rows=_aggState.shown.map(r=>[...r.parts.map((p,i)=>_aggPartLabel(def,i,p)),r.docs,r.qty,_aggR2(r.rev),(r.kRev>0||r.cost>0)?_aggR2(r.cost):'',_aggR2(r.profit)==null?'':_aggR2(r.profit),r.margin==null?'':_aggR2(r.margin)]);
+  return {headers,rows};
+}
+function aggExportCsv(){
+  if(!_aggState.shown.length){showToast('مفيش بيانات للتصدير','error');return;}
+  const {headers,rows}=_aggTableData();
+  _aggCsv(headers,rows,`تقرير-مجمع-${_aggState.mode}-${_aggState.range.fromStr}_${_aggState.range.toStr}.csv`);
+}
+function aggPrint(){
+  if(!_aggState.shown.length){showToast('مفيش بيانات للطباعة','error');return;}
+  const {headers,rows}=_aggTableData();
+  const modeTxt=document.getElementById('agg-mode').selectedOptions[0].textContent;
+  rows.push(['الإجمالي',...Array(AGG_MODES[_aggState.mode].h.length-1).fill(''),_aggState.totals.docs,_aggState.shown.reduce((s,r)=>s+r.qty,0),_aggR2(_aggState.shown.reduce((s,r)=>s+r.rev,0)),'','','']);
+  _aggPrintHtml('تقرير مجمّع — '+modeTxt,`الفترة من ${_aggState.range.fromStr} إلى ${_aggState.range.toStr}`,headers,rows);
+}
+
+// ══════════════════════════════════════════
+//  📉 تحليل المبيعات
+// ══════════════════════════════════════════
+async function loadSalesAnalysisPage(){
+  showSpinner('جاري تحليل المبيعات...');
+  try{
+    await _aggEnsureData();
+    if(!document.getElementById('ana-from').value||!document.getElementById('ana-to').value) _aggSetPreset('ana','year',applySalesAnalysis);
+    else applySalesAnalysis();
+  }catch(err){console.error(err);showToast('خطأ في تحميل التحليل','error');}
+  finally{hideSpinner();}
+}
+function _anaDelta(cur,prev,invert){
+  if(prev==null||cur==null||!(prev>0)) return `<span class="agg-delta">— مفيش فترة سابقة للمقارنة</span>`;
+  const p=(cur-prev)/prev*100, up=p>=0, good=invert?!up:up;
+  return `<span class="agg-delta ${good?'good':'bad'}">${up?'▲':'▼'} ${Math.abs(p).toFixed(1)}% عن الفترة السابقة</span>`;
+}
+function _anaBars(entries,fmt,color){
+  if(!entries.length) return `<div style="color:var(--text-muted);font-size:.85rem;padding:.6rem">لا توجد بيانات</div>`;
+  const max=Math.max(...entries.map(e=>Math.abs(e[1])),1);
+  return entries.map(([l,v,ex])=>`<div class="agg-bar-row"><div class="agg-bar-label" title="${esc(l)}">${esc(l)}</div>
+    <div class="agg-bar-track"><div class="agg-bar-fill" style="width:${Math.max(2,Math.abs(v)/max*100)}%;background:${v<0?'var(--danger)':color}"></div></div>
+    <div class="agg-bar-val">${fmt(v)}${ex?`<small>${ex}</small>`:''}</div></div>`).join('');
+}
+function _anaMonthly(lines,fromTs,toTs){
+  const m=new Map();
+  let d=new Date(fromTs);d=new Date(d.getFullYear(),d.getMonth(),1);
+  while(d.getTime()<=toTs){m.set(_aggMonthKey(d.getTime()),{rev:0,k:0,c:0});d=new Date(d.getFullYear(),d.getMonth()+1,1);}
+  lines.forEach(l=>{const o=m.get(_aggMonthKey(l.ts));if(!o)return;o.rev+=l.rev;if(l.cost!=null){o.k+=l.rev;o.c+=l.cost;}});
+  let ks=[...m.keys()];if(ks.length>36)ks=ks.slice(-36);
+  const max=Math.max(...ks.map(k=>m.get(k).rev),1);
+  return `<div class="agg-chart">${ks.map(k=>{
+    const o=m.get(k),pr=Math.max(0,o.k-o.c),p=k.split('-');
+    return `<div class="agg-col" title="${_aggMonthLabel(k)} — مبيعات ${_aggMoney(o.rev)} / ربح ${_aggMoney(o.k-o.c)}">
+      <div class="agg-col-val">${o.rev?_aggShort(o.rev):''}</div>
+      <div class="agg-col-bars"><div class="agg-b rev" style="height:${o.rev/max*100}%"></div><div class="agg-b prof" style="height:${pr/max*100}%"></div></div>
+      <div class="agg-col-lab">${AGG_MONTHS_AR[+p[1]-1]}<small>${p[0]}</small></div></div>`;}).join('')}</div>
+    <div class="agg-legend"><span><i style="background:var(--accent)"></i> المبيعات</span><span><i style="background:var(--success)"></i> الربح</span></div>`;
+}
+
+function applySalesAnalysis(){
+  const r=_aggRange('ana'); if(!r) return;
+  const src=document.getElementById('ana-source').value;
+  const lines=_aggCollect(r.from,r.to,src);
+  const len=r.to-r.from+1;
+  const prevLines=_aggCollect(r.from-len,r.from-1,src);
+  const T=_aggTotals(lines), P=_aggTotals(prevLines);
+  const byProd=_aggGroupBy(lines,l=>l.product), byCust=_aggGroupBy(lines,l=>l.party);
+  const prodRows=[...byProd.entries()].map(([n,a])=>({n,...(_aggFin(a))}));
+  const custRows=[...byCust.entries()].map(([n,a])=>({n,...(_aggFin(a))}));
+  const top=(arr,key,n)=>[...arr].filter(x=>x[key]!=null).sort((a,b)=>b[key]-a[key]).slice(0,n);
+  const byDay=_aggGroupBy(lines,l=>new Date(l.ts).getDay());
+  const invRev=lines.filter(l=>l.kind==='invoice').reduce((s,l)=>s+l.rev,0), ordRev=lines.filter(l=>l.kind==='order').reduce((s,l)=>s+l.rev,0);
+  const belowCost=prodRows.filter(x=>x.profit!=null&&x.profit<0).sort((a,b)=>a.profit-b.profit);
+  const lowMargin=prodRows.filter(x=>x.margin!=null&&x.margin>=0&&x.margin<10&&x.rev>0).sort((a,b)=>a.margin-b.margin);
+  const sold=new Set(lines.map(l=>l.product));
+  const idle=(_cachedProducts||[]).filter(p=>p.name&&!sold.has(p.name));
+  const card=(ic,val,label,delta,style)=>`<div class="stat-card" style="${style||''}"><div class="stat-icon">${ic}</div><div class="stat-value">${val}</div><div class="stat-label">${label}</div>${delta?`<div style="margin-top:.4rem">${delta}</div>`:''}</div>`;
+  const dayEntries=[1,2,3,4,5,6,0].map(dn=>[AGG_DAYS_AR[dn],byDay.get(dn)?byDay.get(dn).rev:0,byDay.get(dn)?byDay.get(dn).docs.size+' فاتورة':'']);
+  const sec=(t,body)=>`<div><div class="section-header"><span class="section-title">${t}</span></div><div class="agg-panel">${body}</div></div>`;
+  const listChips=(arr,fn)=>arr.length?`<div style="display:flex;flex-wrap:wrap;gap:.4rem">${arr.slice(0,15).map(fn).join('')}${arr.length>15?`<span class="agg-chip">+${arr.length-15} كمان</span>`:''}</div>`:'<div style="color:var(--text-muted);font-size:.85rem">لا يوجد ✅</div>';
+
+  document.getElementById('ana-body').innerHTML=`
+  <div class="stats-grid" style="margin-bottom:2rem">
+    ${card('💵',_aggMoney(T.rev),'إجمالي المبيعات',_anaDelta(T.rev,P.rev),'border-color:rgba(255,61,0,.4)')}
+    ${card('📈',_aggMoney(T.profit),'الربح',_anaDelta(T.profit,P.profit))}
+    ${card('📊',_aggPct(T.margin),'هامش الربح',P.margin!=null&&T.margin!=null?`<span class="agg-delta ${T.margin>=P.margin?'good':'bad'}">${T.margin>=P.margin?'▲':'▼'} ${Math.abs(T.margin-P.margin).toFixed(1)} نقطة عن السابقة</span>`:'')}
+    ${card('🧾',T.docs,'عدد الفواتير / الطلبات',_anaDelta(T.docs,P.docs))}
+    ${card('🛒',_aggMoney(T.avg),'متوسط الفاتورة',_anaDelta(T.avg,P.avg))}
+    ${card('📦',T.qty,'القطع المباعة',_anaDelta(T.qty,P.qty))}
+  </div>
+  ${T.unk?`<div class="agg-note">⚠️ ${T.unk} بند تكلفته مش معروفة — مش داخلين في الربح والهامش (ضيف فواتير شراء أو سعر شراء للأصناف دي).</div>`:''}
+  ${sec('📅 المبيعات والربح شهر بشهر',_anaMonthly(lines,r.from,r.to))}
+  <div class="agg-grid2">
+    ${sec('🏆 أعلى 10 أصناف مبيعاً (قيمة)',_anaBars(top(prodRows,'rev',10).map(x=>[x.n,x.rev,x.qty+' قطعة']),_aggMoney,'var(--accent)'))}
+    ${sec('💎 أعلى 10 أصناف ربحاً',_anaBars(top(prodRows,'profit',10).map(x=>[x.n,x.profit,_aggPct(x.margin)]),_aggMoney,'var(--success)'))}
+  </div>
+  <div class="agg-grid2">
+    ${sec('👥 أعلى 10 عملاء',_anaBars(top(custRows,'rev',10).map(x=>[x.n,x.rev,x.docs+' فاتورة']),_aggMoney,'var(--accent-gold)'))}
+    ${sec('🗓️ المبيعات حسب يوم الأسبوع',_anaBars(dayEntries,_aggMoney,'var(--accent)'))}
+  </div>
+  <div class="agg-grid2">
+    ${sec('🔀 مصدر المبيعات',_anaBars([['فواتير البيع (المحل)',invRev,T.rev?_aggPct(invRev/T.rev*100):''],['طلبات الموقع',ordRev,T.rev?_aggPct(ordRev/T.rev*100):'']],_aggMoney,'var(--accent-gold)'))}
+    ${sec('⚠️ تنبيهات',`
+      <div style="margin-bottom:.9rem"><b style="color:var(--danger)">اتباعت بأقل من التكلفة (${belowCost.length})</b>${listChips(belowCost,x=>`<span class="agg-chip bad">${esc(x.n)} — ${_aggMoney(x.profit)}</span>`)}</div>
+      <div style="margin-bottom:.9rem"><b style="color:var(--accent-gold)">هامش أقل من 10% (${lowMargin.length})</b>${listChips(lowMargin,x=>`<span class="agg-chip">${esc(x.n)} — ${_aggPct(x.margin)}</span>`)}</div>
+      <div><b>أصناف راكدة — ما اتباعتش في الفترة (${idle.length})</b>${listChips(idle,p=>`<span class="agg-chip">${esc(p.name)}</span>`)}</div>`)}
+  </div>
+  <div style="font-size:.72rem;color:var(--text-muted)">المقارنة بفترة سابقة مساوية في الطول: ${new Date(r.from-len).toLocaleDateString('ar-EG')} ← ${new Date(r.from-1).toLocaleDateString('ar-EG')}</div>`;
+}
+
+// ══════════════════════════════════════════
+//  🔐 التقفيلات السنوية
+//  yearClosings/{year} = لقطة نهائية (مبيعات/مشتريات/ربح/شهري/أرصدة الحسابات/قيمة الجرد) + locked
+//  القفل بيمنع إضافة/تعديل/حذف فواتير السنة دي من صفحة الفواتير. الإقفال مبيمسحش أي داتا.
+// ══════════════════════════════════════════
+let _ycState={live:null,stored:null,closings:{},view:'live'};
+
+async function _ycIsClosedDate(dateOrTs){
+  const y=(typeof dateOrTs==='number')?new Date(dateOrTs).getFullYear():parseInt(String(dateOrTs||'').slice(0,4),10);
+  if(!y) return false;
+  try{const s=await db.ref('yearClosings/'+y+'/locked').get();return s.val()===true;}catch(e){return false;}
+}
+function _ycInvTs(i){return i.date?new Date(i.date+'T12:00:00').getTime():(i.createdAt||0);}
+
+async function loadYearClosingPage(){
+  showSpinner('جاري تحميل التقفيلات...');
+  try{
+    await _aggEnsureData(true);
+    try{const s=await db.ref('yearClosings').get();_ycState.closings=s.val()||{};}
+    catch(e){_ycState.closings={};showToast('مقدرتش أقرأ yearClosings — اتأكد من قواعد Firebase','error');}
+    const years=new Set([new Date().getFullYear()]);
+    (_allInvoices||[]).forEach(i=>{const y=new Date(_ycInvTs(i)).getFullYear();if(y>2000)years.add(y);});
+    (_globalOrders||[]).forEach(o=>{if(o.createdAt)years.add(new Date(o.createdAt).getFullYear());});
+    Object.keys(_ycState.closings).forEach(y=>years.add(+y));
+    const sel=document.getElementById('yc-year'), prev=sel.value;
+    sel.innerHTML=[...years].sort((a,b)=>b-a).map(y=>`<option value="${y}">${y}${_ycState.closings[y]&&_ycState.closings[y].locked?' 🔒':''}</option>`).join('');
+    if(prev&&years.has(+prev)) sel.value=prev;
+    _ycRenderList();
+    await ycPreview();
+  }catch(err){console.error(err);showToast('خطأ في تحميل التقفيلات','error');}
+  finally{hideSpinner();}
+}
+
+async function _ycBuild(year){
+  const from=new Date(year,0,1).getTime(), to=new Date(year,11,31,23,59,59,999).getTime();
+  const inY=ts=>ts>=from&&ts<=to;
+  const lines=_aggCollect(from,to,'all'), T=_aggTotals(lines);
+  const sum=(a,f)=>a.reduce((s,x)=>s+(Number(f(x))||0),0);
+  const sales=(_allInvoices||[]).filter(i=>i.type==='sale'&&inY(_ycInvTs(i)));
+  const purch=(_allInvoices||[]).filter(i=>i.type==='purchase'&&inY(_ycInvTs(i)));
+  const ords=(_globalOrders||[]).filter(o=>inY(o.createdAt||0));
+  const ordOk=ords.filter(o=>o.status!=='returned'), ordRet=ords.filter(o=>o.status==='returned');
+  let sr=[];try{const s=await db.ref('supplierReturns').get();sr=objToArr(s.val()).filter(x=>inY(x.date?new Date(x.date+'T12:00:00').getTime():(x.createdAt||0)));}catch(e){}
+  const srVal=sum(sr,x=>(x.items||[]).reduce((s,it)=>s+(Number(it.price)||Number(it.cost)||0)*(Number(it.qty)||1),0));
+  // شهري
+  const mm={};for(let m=1;m<=12;m++)mm[year+'-'+String(m).padStart(2,'0')]={key:year+'-'+String(m).padStart(2,'0'),rev:0,k:0,c:0,purchases:0,docs:new Set()};
+  lines.forEach(l=>{const o=mm[_aggMonthKey(l.ts)];if(!o)return;o.rev+=l.rev;o.docs.add(l.docId);if(l.cost!=null){o.k+=l.rev;o.c+=l.cost;}});
+  purch.forEach(i=>{const o=mm[_aggMonthKey(_ycInvTs(i))];if(o)o.purchases+=Number(i.total)||0;});
+  const monthly=Object.values(mm).map(o=>({key:o.key,rev:_aggR2(o.rev),profit:o.k>0?_aggR2(o.k-o.c):null,purchases:_aggR2(o.purchases),docs:o.docs.size}));
+  const topP=[..._aggGroupBy(lines,l=>l.product).entries()].map(([n,a])=>({name:n,...(_aggFin(a))})).sort((a,b)=>b.rev-a.rev).slice(0,15).map(x=>({name:x.name,rev:_aggR2(x.rev),qty:x.qty,profit:_aggR2(x.profit)}));
+  const topC=[..._aggGroupBy(lines,l=>l.party).entries()].map(([n,a])=>({name:n,...(_aggFin(a))})).sort((a,b)=>b.rev-a.rev).slice(0,15).map(x=>({name:x.name,rev:_aggR2(x.rev),docs:x.docs}));
+  // أرصدة حسابات الدفع في آخر السنة
+  const accounts={};
+  for(const k of Object.keys(ACCOUNT_DEFS)){
+    try{
+      const s=await db.ref('paymentAccounts/'+k).get();let inn=0,out=0,cnt=0;
+      s.forEach(c=>{const e=c.val();if((e.createdAt||0)>to)return;cnt++;if(e.type==='deposit')inn+=Number(e.amount)||0;else if(e.type==='withdraw')out+=Number(e.amount)||0;});
+      accounts[k]={label:ACCOUNT_DEFS[k].label,in:_aggR2(inn),out:_aggR2(out),balance:_aggR2(inn-out),count:cnt};
+    }catch(e){accounts[k]={label:ACCOUNT_DEFS[k].label,in:null,out:null,balance:null,count:0};}
+  }
+  // قيمة الجرد الحالية (وقت الإقفال)
+  let invValue=0,invCount=0;
+  try{(_cachedProducts||[]).forEach(p=>{const q=getInvQty(p);if(q!=null&&q>0){const c=(p.costPrice!=null&&p.costPrice!=='')?Number(p.costPrice):Number(p.price||0);invValue+=q*c;invCount++;}});}catch(e){}
+  return JSON.parse(JSON.stringify({
+    year,from,to,builtAt:Date.now(),
+    totals:{rev:_aggR2(T.rev),qty:T.qty,cost:_aggR2(T.cost),profit:_aggR2(T.profit),margin:_aggR2(T.margin),docs:T.docs,unknownCostLines:T.unk},
+    invoicesSales:{count:sales.length,total:_aggR2(sum(sales,i=>i.total))},
+    orders:{count:ordOk.length,total:_aggR2(sum(ordOk,o=>o.totalPrice)),returnedCount:ordRet.length,returnedTotal:_aggR2(sum(ordRet,o=>o.totalPrice))},
+    purchases:{count:purch.length,total:_aggR2(sum(purch,i=>i.total))},
+    supplierReturns:{count:sr.length,total:_aggR2(srVal)},
+    monthly,topProducts:topP,topCustomers:topC,accounts,inventory:{value:_aggR2(invValue),products:invCount}
+  }));
+}
+
+async function ycPreview(){
+  const y=+document.getElementById('yc-year').value; if(!y) return;
+  showSpinner('جاري حساب أرقام السنة...');
+  try{
+    _ycState.live=await _ycBuild(y);
+    _ycState.stored=_ycState.closings[y]||null;
+    _ycState.view=_ycState.stored&&_ycState.stored.locked?'stored':'live';
+    _ycRender();
+  }catch(err){console.error(err);showToast('خطأ في حساب السنة: '+err.message,'error');}
+  finally{hideSpinner();}
+}
+function ycSetView(v){_ycState.view=v;_ycRender();}
+
+function _ycRender(){
+  const y=+document.getElementById('yc-year').value, cur=new Date().getFullYear();
+  const st=_ycState.stored, live=_ycState.live;
+  const closed=!!(st&&st.locked), reopened=!!(st&&!st.locked&&st.reopenedAt);
+  const snap=(_ycState.view==='stored'&&st)?st:live;
+  const fdt=ts=>ts?new Date(ts).toLocaleString('ar-EG',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+  let banner='',actions='';
+  if(closed){
+    banner=`<div class="agg-banner closed">🔒 سنة ${y} مقفلة — بتاريخ ${fdt(st.closedAt)}${st.closedBy?' بواسطة '+esc(st.closedBy):''}${st.note?' — '+esc(st.note):''}</div>`;
+    const diff=Math.abs((live.totals.rev||0)-(st.totals.rev||0))>0.5||Math.abs((live.purchases.total||0)-(st.purchases.total||0))>0.5;
+    if(diff) banner+=`<div class="agg-banner warn">⚠️ فيه فرق بين اللقطة المقفلة والداتا الحالية (مبيعات حالية ${_aggMoney(live.totals.rev)} مقابل ${_aggMoney(st.totals.rev)} وقت الإقفال) — غالباً اتعدّل حاجة (طلب موقع مثلاً) بعد الإقفال.</div>`;
+    actions=`<button class="btn btn-secondary" onclick="ycSetView('stored')" ${_ycState.view==='stored'?'disabled':''}>🔒 اللقطة المقفلة</button>
+      <button class="btn btn-secondary" onclick="ycSetView('live')" ${_ycState.view==='live'?'disabled':''}>🔄 الأرقام الحالية</button>
+      ${_isMainAdmin?`<button class="btn btn-secondary" style="color:var(--danger)" onclick="ycReopen(${y})">🔓 إعادة فتح السنة</button>`:''}`;
+  } else {
+    if(reopened) banner=`<div class="agg-banner warn">🔓 سنة ${y} كانت مقفلة واتفتحت تاني بتاريخ ${fdt(st.reopenedAt)} — تقدر تقفلها من جديد.</div>`;
+    else if(y>=cur) banner=`<div class="agg-banner warn">⏳ سنة ${y} لسه شغالة — تقدر تعمل معاينة، لكن الأفضل الإقفال بعد انتهاء السنة.</div>`;
+    actions=`<input class="form-control" id="yc-note" placeholder="ملاحظة (اختياري)" maxlength="200" style="max-width:240px"/>
+      <label style="display:flex;gap:.4rem;align-items:center;font-size:.82rem"><input type="checkbox" id="yc-lock" checked/> قفل فواتير السنة دي من التعديل</label>
+      <button class="btn btn-primary" onclick="ycCloseYear()">🔐 إقفال سنة ${y}</button>`;
+  }
+  const s=snap, t=s.totals;
+  const card=(ic,v,l,style)=>`<div class="stat-card" style="${style||''}"><div class="stat-icon">${ic}</div><div class="stat-value">${v}</div><div class="stat-label">${l}</div></div>`;
+  const accRows=Object.values(s.accounts||{}).map(a=>`<tr><td class="td-name">${esc(a.label)}</td><td class="td-mono">${_aggMoney(a.in)}</td><td class="td-mono">${_aggMoney(a.out)}</td><td class="td-price" style="color:${(a.balance||0)>=0?'var(--success)':'var(--danger)'}">${_aggMoney(a.balance)}</td></tr>`).join('');
+  document.getElementById('yc-body').innerHTML=`
+  ${banner}
+  <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem">${actions}
+    <button class="btn btn-secondary" style="margin-right:auto" onclick="ycExportCsv()">⬇️ تصدير (CSV)</button>
+    <button class="btn btn-secondary" onclick="ycPrint()">🖨️ طباعة</button></div>
+  <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:.8rem">${_ycState.view==='stored'&&st?'المعروض: اللقطة المحفوظة وقت الإقفال':'المعروض: الأرقام الحالية (معاينة)'} — سنة ${s.year}</div>
+  <div class="stats-grid" style="margin-bottom:1.6rem">
+    ${card('💵',_aggMoney(t.rev),'إجمالي المبيعات (بنود الأصناف)','border-color:rgba(255,61,0,.4)')}
+    ${card('🛒',_aggMoney(t.cost),'تكلفة المبيعات')}
+    ${card('📈',_aggMoney(t.profit),'الربح','border-color:rgba(0,200,83,.4)')}
+    ${card('📊',_aggPct(t.margin),'هامش الربح')}
+    ${card('🧾',s.invoicesSales.count+' / '+_aggMoney(s.invoicesSales.total),'فواتير البيع (عدد / قيمة)')}
+    ${card('🌐',s.orders.count+' / '+_aggMoney(s.orders.total),'طلبات الموقع (عدد / قيمة)')}
+    ${card('↩️',s.orders.returnedCount+' / '+_aggMoney(s.orders.returnedTotal),'مرتجعات طلبات الموقع')}
+    ${card('📥',s.purchases.count+' / '+_aggMoney(s.purchases.total),'فواتير الشراء (عدد / قيمة)')}
+    ${card('🔙',s.supplierReturns.count+' / '+_aggMoney(s.supplierReturns.total),'مرتجعات للموردين')}
+    ${card('📦',_aggMoney(s.inventory.value),'قيمة الجرد وقت الإقفال ('+s.inventory.products+' صنف)')}
+  </div>
+  ${t.unknownCostLines?`<div class="agg-note">⚠️ ${t.unknownCostLines} بند تكلفته مش معروفة — مش داخلين في الربح.</div>`:''}
+  <div class="section-header"><span class="section-title">📅 التفصيل الشهري</span></div>
+  <div class="table-wrapper" style="margin-bottom:1.6rem"><table class="data-table"><thead><tr><th>الشهر</th><th>عدد الفواتير</th><th>المبيعات</th><th>الربح</th><th>المشتريات</th></tr></thead><tbody>
+    ${s.monthly.map(m=>`<tr><td class="td-name">${_aggMonthLabel(m.key)}</td><td class="td-mono">${m.docs}</td><td class="td-price">${_aggMoney(m.rev)}</td><td class="td-price" style="color:${(m.profit||0)<0?'var(--danger)':'var(--success)'}">${_aggMoney(m.profit)}</td><td class="td-mono">${_aggMoney(m.purchases)}</td></tr>`).join('')}
+    <tr style="font-weight:800;background:var(--bg-secondary)"><td>الإجمالي</td><td>${s.monthly.reduce((a,m)=>a+m.docs,0)}</td><td>${_aggMoney(t.rev)}</td><td>${_aggMoney(t.profit)}</td><td>${_aggMoney(s.purchases.total)}</td></tr>
+  </tbody></table></div>
+  <div class="agg-grid2">
+    <div><div class="section-header"><span class="section-title">🏆 أعلى الأصناف</span></div><div class="table-wrapper"><table class="data-table"><thead><tr><th>الصنف</th><th>الكمية</th><th>المبيعات</th><th>الربح</th></tr></thead><tbody>
+      ${s.topProducts.map(p=>`<tr><td class="td-name">${esc(p.name)}</td><td class="td-mono">${p.qty}</td><td class="td-price">${_aggMoney(p.rev)}</td><td class="td-mono">${_aggMoney(p.profit)}</td></tr>`).join('')||'<tr><td colspan="4">—</td></tr>'}</tbody></table></div></div>
+    <div><div class="section-header"><span class="section-title">👥 أعلى العملاء</span></div><div class="table-wrapper"><table class="data-table"><thead><tr><th>العميل</th><th>الفواتير</th><th>المبيعات</th></tr></thead><tbody>
+      ${s.topCustomers.map(c=>`<tr><td class="td-name">${esc(c.name)}</td><td class="td-mono">${c.docs}</td><td class="td-price">${_aggMoney(c.rev)}</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>'}</tbody></table></div></div>
+  </div>
+  <div class="section-header" style="margin-top:1.6rem"><span class="section-title">🏦 أرصدة حسابات الدفع في آخر السنة</span></div>
+  <div class="table-wrapper"><table class="data-table"><thead><tr><th>الحساب</th><th>إيداعات</th><th>سحوبات</th><th>الرصيد</th></tr></thead><tbody>${accRows}</tbody></table></div>
+  <div style="font-size:.72rem;color:var(--text-muted);margin-top:.5rem">الأرصدة محسوبة من حركات حسابات الدفع لحد 31 ديسمبر. لو عملت "ترحيل وتصفير" لحساب، الحركات المرحّلة مش داخلة هنا. قيمة الجرد هي وقت الإقفال (مش تاريخية).</div>`;
+}
+
+async function ycCloseYear(){
+  const y=+document.getElementById('yc-year').value, s=_ycState.live, cur=new Date().getFullYear();
+  if(!s) return;
+  const lock=document.getElementById('yc-lock').checked, note=(document.getElementById('yc-note').value||'').trim();
+  let msg=`إقفال سنة ${y}\n\n• المبيعات: ${_aggMoney(s.totals.rev)}\n• الربح: ${_aggMoney(s.totals.profit)}\n• المشتريات: ${_aggMoney(s.purchases.total)}\n• قيمة الجرد: ${_aggMoney(s.inventory.value)}\n\nهتتحفظ لقطة نهائية بالأرقام دي${lock?'، وهيتمنع إضافة/تعديل/حذف أي فاتورة تاريخها في '+y:''}.\nمفيش أي داتا هتتمسح.\n\nتكمّل؟`;
+  if(y>=cur) msg='⚠️ السنة دي لسه ما خلصتش!\n\n'+msg;
+  if(!confirm(msg)) return;
+  try{
+    const payload=JSON.parse(JSON.stringify({...s,locked:lock,status:'closed',note,closedAt:Date.now(),closedBy:(typeof _currentAdminEmail!=='undefined'&&_currentAdminEmail)||'',reopenedAt:null,reopenedBy:null}));
+    await db.ref('yearClosings/'+y).set(payload);
+    showToast('✅ تم إقفال سنة '+y,'success');
+    await loadYearClosingPage();
+  }catch(err){
+    console.error(err);
+    showToast('فشل الإقفال: '+err.message+' — لو الرسالة عن الصلاحيات، أضف قاعدة لـ yearClosings في Firebase Rules','error');
+  }
+}
+async function ycReopen(y){
+  if(!_isMainAdmin){showToast('إعادة الفتح للأدمن الرئيسي بس','error');return;}
+  if(!confirm('إعادة فتح سنة '+y+'؟\nهيتفك قفل الفواتير، واللقطة القديمة تفضل محفوظة لحد ما تقفل السنة تاني.')) return;
+  try{
+    await db.ref('yearClosings/'+y).update({locked:false,status:'reopened',reopenedAt:Date.now(),reopenedBy:(typeof _currentAdminEmail!=='undefined'&&_currentAdminEmail)||''});
+    showToast('🔓 تم فتح سنة '+y,'success');
+    await loadYearClosingPage();
+  }catch(err){showToast('خطأ: '+err.message,'error');}
+}
+function _ycRenderList(){
+  const el=document.getElementById('yc-list');
+  const arr=Object.entries(_ycState.closings).sort((a,b)=>b[0]-a[0]);
+  if(!arr.length){el.innerHTML=`<div style="color:var(--text-muted);font-size:.9rem;padding:.8rem">لسه مفيش سنين مقفلة.</div>`;return;}
+  el.innerHTML=`<div class="table-wrapper"><table class="data-table"><thead><tr><th>السنة</th><th>الحالة</th><th>المبيعات</th><th>الربح</th><th>تاريخ الإقفال</th><th></th></tr></thead><tbody>
+  ${arr.map(([y,c])=>`<tr><td class="td-name">${y}</td><td>${c.locked?'<span class="status-badge s-confirmed">🔒 مقفلة</span>':'<span class="status-badge s-pending">🔓 مفتوحة</span>'}</td>
+    <td class="td-price">${_aggMoney(c.totals&&c.totals.rev)}</td><td class="td-price">${_aggMoney(c.totals&&c.totals.profit)}</td>
+    <td style="font-size:.78rem">${c.closedAt?new Date(c.closedAt).toLocaleDateString('ar-EG'):'—'}</td>
+    <td><button class="btn btn-secondary btn-sm" onclick="document.getElementById('yc-year').value='${y}';ycPreview()">عرض</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+function _ycSnapShown(){return (_ycState.view==='stored'&&_ycState.stored)?_ycState.stored:_ycState.live;}
+function ycExportCsv(){
+  const s=_ycSnapShown(); if(!s) return;
+  const rows=[['ملخص سنة '+s.year,'',''],['إجمالي المبيعات',s.totals.rev,''],['التكلفة',s.totals.cost,''],['الربح',s.totals.profit,''],['الهامش %',s.totals.margin,''],
+    ['فواتير البيع',s.invoicesSales.count,s.invoicesSales.total],['طلبات الموقع',s.orders.count,s.orders.total],['مرتجعات الطلبات',s.orders.returnedCount,s.orders.returnedTotal],
+    ['فواتير الشراء',s.purchases.count,s.purchases.total],['مرتجعات للموردين',s.supplierReturns.count,s.supplierReturns.total],['قيمة الجرد',s.inventory.products,s.inventory.value],
+    ['','',''],['الشهر','المبيعات','الربح'],...s.monthly.map(m=>[_aggMonthLabel(m.key),m.rev,m.profit==null?'':m.profit]),
+    ['','',''],['الحساب','إيداعات','سحوبات / الرصيد'],...Object.values(s.accounts).map(a=>[a.label,a.in,a.out+' / '+a.balance])];
+  _aggCsv(['البند','قيمة / عدد','المبلغ'],rows,`تقفيل-سنة-${s.year}.csv`);
+}
+function ycPrint(){
+  const s=_ycSnapShown(); if(!s) return;
+  const rows=[['إجمالي المبيعات',_aggMoney(s.totals.rev)],['تكلفة المبيعات',_aggMoney(s.totals.cost)],['الربح',_aggMoney(s.totals.profit)],['هامش الربح',_aggPct(s.totals.margin)],
+    ['فواتير البيع',s.invoicesSales.count+' — '+_aggMoney(s.invoicesSales.total)],['طلبات الموقع',s.orders.count+' — '+_aggMoney(s.orders.total)],['مرتجعات الطلبات',s.orders.returnedCount+' — '+_aggMoney(s.orders.returnedTotal)],
+    ['فواتير الشراء',s.purchases.count+' — '+_aggMoney(s.purchases.total)],['مرتجعات للموردين',s.supplierReturns.count+' — '+_aggMoney(s.supplierReturns.total)],['قيمة الجرد',_aggMoney(s.inventory.value)],
+    ...Object.values(s.accounts).map(a=>['رصيد '+a.label,_aggMoney(a.balance)])];
+  _aggPrintHtml('تقفيل سنة '+s.year,(_ycState.view==='stored'&&_ycState.stored?'لقطة مقفلة بتاريخ '+new Date(_ycState.stored.closedAt).toLocaleDateString('ar-EG'):'معاينة بالأرقام الحالية'),['البند','القيمة'],rows);
+}
 </script>
 
 <script>
@@ -10231,6 +11142,9 @@ function printLedgerStatement(key){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -10369,6 +11283,9 @@ function printLedgerStatement(key){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -10463,6 +11380,9 @@ function printLedgerStatement(key){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -10528,6 +11448,9 @@ function printLedgerStatement(key){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -10630,6 +11553,9 @@ function printLedgerStatement(key){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -10732,6 +11658,9 @@ function printLedgerStatement(key){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -10908,6 +11837,9 @@ function printLedgerStatement(key){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -11005,6 +11937,9 @@ function printLedgerStatement(key){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -11145,6 +12080,9 @@ function printLedgerStatement(key){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -11306,6 +12244,9 @@ function printLedgerStatement(key){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -11494,6 +12435,9 @@ async function saveDesign(){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -11781,6 +12725,9 @@ async function executeResetDatabase(){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -11935,6 +12882,9 @@ async function executeResetDatabase(){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -12035,6 +12985,9 @@ async function executeResetDatabase(){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -12089,6 +13042,9 @@ async function executeResetDatabase(){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
@@ -12143,6 +13099,9 @@ async function executeResetDatabase(){
       <a id="snav-holding" onclick="navigate('holding')" style="position:relative"><span class="nav-icon">🔒</span><span>معلقة</span><span id="holding-badge-sb" style="display:none;background:var(--danger);color:#fff;border-radius:99px;font-size:.58rem;padding:.1rem .38rem;font-family:var(--font-mono);margin-right:auto"></span></a>
       <a id="snav-invoices" onclick="navigate('invoices')"><span class="nav-icon">🧾</span><span>الفواتير</span></a>
       <a id="snav-salesreport" onclick="navigate('salesreport')"><span class="nav-icon">📊</span><span>تقرير المبيعات</span></a>
+      <a id="snav-aggreports" onclick="navigate('aggreports')"><span class="nav-icon">📑</span><span>تقارير مجمّعة</span></a>
+      <a id="snav-salesanalysis" onclick="navigate('salesanalysis')"><span class="nav-icon">📉</span><span>تحليل المبيعات</span></a>
+      <a id="snav-yearclosing" onclick="navigate('yearclosing')"><span class="nav-icon">🔐</span><span>التقفيلات السنوية</span></a>
       <a id="snav-profits" onclick="navigate('profits')"><span class="nav-icon">📈</span><span>الأرباح</span></a>
       <a id="snav-products" onclick="navigate('products')"><span class="nav-icon">🛍️</span><span>المنتجات</span></a>
       <a id="snav-customers" onclick="navigate('customers')"><span class="nav-icon">👥</span><span>العملاء</span></a>
